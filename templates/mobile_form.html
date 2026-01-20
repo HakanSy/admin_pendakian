@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrasi Pendakian Gunung</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .file-input {
+            padding: 10px;
+        }
+
+        .section-title {
+            color: #667eea;
+            font-size: 18px;
+            margin: 30px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .error-message {
+            display: none;
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .required {
+            color: red;
+        }
+
+        .info-text {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏔️ Registrasi Pendakian</h1>
+        <p class="subtitle">Isi formulir di bawah untuk mendaftar pendakian gunung</p>
+
+        <div id="successMessage" class="success-message"></div>
+        <div id="errorMessage" class="error-message"></div>
+
+        <form id="registrationForm">
+            <div class="section-title">📋 Data Pribadi</div>
+
+            <div class="form-group">
+                <label>Nama Lengkap <span class="required">*</span></label>
+                <input type="text" name="nama" required>
+            </div>
+
+            <div class="form-group">
+                <label>NIK <span class="required">*</span></label>
+                <input type="text" name="nik" pattern="[0-9]{16}" maxlength="16" required>
+                <div class="info-text">16 digit nomor KTP</div>
+            </div>
+
+            <div class="form-group">
+                <label>No. HP <span class="required">*</span></label>
+                <input type="tel" name="phone" pattern="[0-9]{10,13}" required>
+                <div class="info-text">Contoh: 081234567890</div>
+            </div>
+
+            <div class="form-group">
+                <label>Email <span class="required">*</span></label>
+                <input type="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Alamat Lengkap <span class="required">*</span></label>
+                <textarea name="alamat" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Jenis Kelamin <span class="required">*</span></label>
+                <select name="jenis_kelamin" required>
+                    <option value="">Pilih Jenis Kelamin</option>
+                    <option value="Laki-laki">Laki-laki</option>
+                    <option value="Perempuan">Perempuan</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Tanggal Lahir <span class="required">*</span></label>
+                <input type="date" name="tanggal_lahir" required>
+            </div>
+
+            <div class="section-title">⛰️ Data Pendakian</div>
+
+            <div class="form-group">
+                <label>Gunung Tujuan <span class="required">*</span></label>
+                <select name="gunung" id="gunungSelect" required>
+                    <option value="">Pilih Gunung</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Jalur Pendakian <span class="required">*</span></label>
+                <select name="jalur" id="jalurSelect" required disabled>
+                    <option value="">Pilih gunung terlebih dahulu</option>
+                </select>
+            </div>
+
+            <input type="hidden" name="lokasi_jalur" id="lokasiJalur">
+
+            <div class="form-group">
+                <label>Tanggal Mulai Pendakian <span class="required">*</span></label>
+                <input type="date" name="tanggal_mulai" required>
+            </div>
+
+            <div class="form-group">
+                <label>Tanggal Selesai Pendakian <span class="required">*</span></label>
+                <input type="date" name="tanggal_selesai" required>
+            </div>
+
+            <div class="form-group">
+                <label>Jumlah Anggota <span class="required">*</span></label>
+                <input type="number" name="jumlah_anggota" min="1" max="20" required>
+                <div class="info-text">Maksimal 20 orang per grup</div>
+            </div>
+
+            <div class="form-group">
+                <label>Nama Guide (Opsional)</label>
+                <input type="text" name="guide" placeholder="Kosongkan jika belum ada">
+            </div>
+
+            <div class="form-group">
+                <label>Pengalaman Mendaki</label>
+                <select name="pengalaman">
+                    <option value="Pemula">Pemula (0-2x mendaki)</option>
+                    <option value="Menengah">Menengah (3-5x mendaki)</option>
+                    <option value="Berpengalaman">Berpengalaman (6-10x mendaki)</option>
+                    <option value="Sangat berpengalaman">Sangat Berpengalaman (>10x mendaki)</option>
+                </select>
+            </div>
+
+            <div class="section-title">📸 Dokumen</div>
+
+            <div class="form-group">
+                <label>Foto KTP (Opsional)</label>
+                <input type="file" name="foto_ktp" accept="image/*,.pdf" class="file-input">
+                <div class="info-text">Format: JPG, PNG, atau PDF (Max 16MB)</div>
+            </div>
+
+            <button type="submit" class="btn" id="submitBtn">
+                📤 Kirim Registrasi
+            </button>
+        </form>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        let mountainTrails = {};
+
+        // Load mountains
+        async function loadMountains() {
+            try {
+                const res = await fetch(`${API_URL}/mountains`);
+                const data = await res.json();
+                
+                if (data.success) {
+                    mountainTrails = data.data;
+                    const select = document.getElementById('gunungSelect');
+                    
+                    Object.keys(mountainTrails).forEach(mountain => {
+                        const option = document.createElement('option');
+                        option.value = mountain;
+                        option.textContent = `Gunung ${mountain}`;
+                        select.appendChild(option);
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading mountains:', error);
+            }
+        }
+
+        // Handle mountain selection
+        document.getElementById('gunungSelect').addEventListener('change', function() {
+            const mountain = this.value;
+            const jalurSelect = document.getElementById('jalurSelect');
+            
+            jalurSelect.innerHTML = '<option value="">Pilih Jalur</option>';
+            jalurSelect.disabled = !mountain;
+            
+            if (mountain && mountainTrails[mountain]) {
+                mountainTrails[mountain].forEach(trail => {
+                    const option = document.createElement('option');
+                    option.value = trail.name;
+                    option.dataset.location = trail.location;
+                    option.textContent = `${trail.name} (${trail.location})`;
+                    jalurSelect.appendChild(option);
+                });
+            }
+        });
+
+        // Handle trail selection
+        document.getElementById('jalurSelect').addEventListener('change', function() {
+            const selectedOption = this.options[this.selectedIndex];
+            const location = selectedOption.dataset.location || '';
+            document.getElementById('lokasiJalur').value = location;
+        });
+
+        // Handle form submission
+        document.getElementById('registrationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const successMsg = document.getElementById('successMessage');
+            const errorMsg = document.getElementById('errorMessage');
+            
+            submitBtn.disabled = true;
+            submitBtn.textContent = '⏳ Mengirim...';
+            successMsg.style.display = 'none';
+            errorMsg.style.display = 'none';
+            
+            try {
+                const formData = new FormData(this);
+                
+                const res = await fetch(`${API_URL}/registrations`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await res.json();
+                
+                if (data.success) {
+                    successMsg.textContent = `✅ Registrasi berhasil! ID Anda: ${data.data.id}`;
+                    successMsg.style.display = 'block';
+                    this.reset();
+                    document.getElementById('jalurSelect').disabled = true;
+                    
+                    setTimeout(() => {
+                        window.location.href = '/admin';
+                    }, 2000);
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                errorMsg.textContent = `❌ Error: ${error.message}`;
+                errorMsg.style.display = 'block';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = '📤 Kirim Registrasi';
+            }
+        });
+
+        // Initialize
+        loadMountains();
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.querySelector('input[name="tanggal_mulai"]').min = today;
+        document.querySelector('input[name="tanggal_selesai"]').min = today;
+    </script>
+</body>
+</html>

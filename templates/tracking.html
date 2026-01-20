@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracking - Pendakian Gunung</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .nav-brand {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+
+        .nav-menu a {
+            color: #333;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-menu a:hover {
+            background: #f8f9ff;
+            color: #667eea;
+        }
+
+        .nav-menu a.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info {
+            font-weight: 500;
+            color: #666;
+        }
+
+        .btn-logout {
+            background: #dc3545;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.3s;
+            font-weight: 500;
+        }
+
+        .btn-logout:hover {
+            background: #c82333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: #666;
+        }
+
+        .tracking-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 20px;
+        }
+
+        .tracking-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tracking-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .tracking-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .tracking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .tracking-header h3 {
+            color: #333;
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .tracking-header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .live-indicator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #28a745;
+        }
+
+        .live-dot {
+            width: 10px;
+            height: 10px;
+            background: #28a745;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(40, 167, 69, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(40, 167, 69, 0);
+            }
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-active {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-summit {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .tracking-info {
+            margin-top: 15px;
+        }
+
+        .info-row {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f5f5f5;
+            font-size: 14px;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .info-value {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .last-update {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid #f0f0f0;
+            color: #999;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .empty-state {
+            background: white;
+            padding: 60px 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .empty-state h3 {
+            color: #667eea;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #666;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">🏔️ Pendakian Admin</div>
+            <ul class="nav-menu">
+                <li><a href="/registrasi">Registrasi Pendaki</a></li>
+                <li><a href="/tracking" class="active">Tracking</a></li>
+            </ul>
+            <div class="nav-right">
+                <span class="user-info">👤 Admin</span>
+                <a href="/logout" class="btn-logout">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="header">
+            <h1>📍 Live Tracking Pendaki</h1>
+            <p>Monitor posisi real-time pendaki yang sedang dalam perjalanan</p>
+        </div>
+
+        <div id="trackingContainer" class="tracking-grid">
+            <div class="loading">Memuat data tracking...</div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+
+        async function loadTracking() {
+            try {
+                const res = await fetch(`${API_URL}/tracking`);
+                const data = await res.json();
+                
+                const container = document.getElementById('trackingContainer');
+                
+                if (data.success && data.data.length > 0) {
+                    container.innerHTML = '';
+                    
+                    data.data.forEach(item => {
+                        const card = document.createElement('div');
+                        card.className = 'tracking-card';
+                        
+                        const statusClass = item.status === 'Dalam Perjalanan' ? 'status-active' : 'status-summit';
+                        const statusIcon = item.status === 'Dalam Perjalanan' ? '🚶' : '🏁';
+                        
+                        card.innerHTML = `
+                            <div class="tracking-header">
+                                <div>
+                                    <h3>${item.nama}</h3>
+                                    <p>🏔️ Gunung ${item.gunung}</p>
+                                </div>
+                                <div class="live-indicator">
+                                    <div class="live-dot"></div>
+                                    LIVE
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom: 15px;">
+                                <span class="status-badge ${statusClass}">${statusIcon} ${item.status}</span>
+                            </div>
+
+                            <div class="tracking-info">
+                                <div class="info-row">
+                                    <span class="info-label">📍 Lokasi</span>
+                                    <span class="info-value">${item.lokasi_terakhir}</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">⛰️ Ketinggian</span>
+                                    <span class="info-value">${item.altitude}</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">🗺️ Koordinat</span>
+                                    <span class="info-value">${item.koordinat}</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">🌡️ Suhu Udara</span>
+                                    <span class="info-value">${item.suhuUdara}</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">💨 Kec. Angin</span>
+                                    <span class="info-value">${item.kecepatanAngin}</span>
+                                </div>
+                            </div>
+
+                            <div class="last-update">
+                                ⏱️ Terakhir update: ${item.waktu_update}
+                            </div>
+                        `;
+                        
+                        container.appendChild(card);
+                    });
+                } else {
+                    container.innerHTML = `
+                        <div class="empty-state" style="grid-column: 1 / -1;">
+                            <h3>🏔️ Belum Ada Pendaki Aktif</h3>
+                            <p>Data tracking akan muncul ketika ada pendaki yang sedang melakukan pendakian</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading tracking:', error);
+                document.getElementById('trackingContainer').innerHTML = `
+                    <div class="loading" style="color: red;">Error memuat data tracking</div>
+                `;
+            }
+        }
+
+        loadTracking();
+        
+        setInterval(loadTracking, 30000);
+    </script>
+</body>
+</html>
